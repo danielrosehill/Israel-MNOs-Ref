@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "country": "Israel",
+    "country_code": "IL",
+    "mcc": "425",
+    "country_dialling_code": "+972",
+    "last_verified": "2026-08-04",
+    "schema_version": "1.0.0",
+    "notes": "MCC 425 is shared between Israeli and Palestinian operators; see out_of_scope_plmn. Israel switched off 2G and 3G nationally on 31 December 2025, so all bands recorded as live here are LTE or NR only and every retired GSM/UMTS assignment is marked retired rather than deleted."
+  },
+
+  "operators": [
+    {
+      "id": "cellcom",
+      "name": {
+        "en": "Cellcom",
+        "he": "סלקום",
+        "legal": "Cellcom Israel Ltd."
+      },
+      "operator_type": "MNO",
+      "description": "Founded 1994, the largest Israeli mobile group by subscribers after absorbing Golan Telecom in August 2020. Owns and operates its own nationwide radio network, which it shares with Golan Telecom and with Marathon 018 Xphone. Bid for 5G spectrum in the August 2020 auction as the 'Cellcom Golan Marathon' group. Also sells fixed-line, ISP and TV services, so its published subscriber figures need reading carefully to separate cellular lines from bundles.",
+      "carrier_id": {
+        "mcc": "425",
+        "mnc": "02",
+        "plmn": "42502",
+        "tadig": "ISRCL",
+        "additional_plmn": [],
+        "confidence": "confirmed",
+        "sources": ["itu-e212b-2018", "mccmnc-lookup-il"]
+      },
+      "host_mno": null,
+      "frequencies_4g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "B1", "label_mhz": 2100, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-il"] },
+          { "band": "B3", "label_mhz": 1800, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-il", "mccmnc-org-42502"] },
+          { "band": "B7", "label_mhz": 2600, "duplex": "FDD", "bandwidth_mhz": 20, "status": "live", "shared_with": ["golan-telecom", "marathon-018-xphone"], "confidence": "reported", "sources": ["frequencycheck-il", "itu-5g-israel-2020"], "notes": "2x20 MHz won in the August 2020 multi-spectrum auction, initially deployed for LTE with NR refarming intended." },
+          { "band": "B28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "shared_with": ["golan-telecom", "marathon-018-xphone"], "confidence": "reported", "sources": ["frequencycheck-il", "itu-5g-israel-2020"] },
+          { "band": "B8", "label_mhz": 900, "duplex": "FDD", "status": "unknown", "confidence": "inferred", "sources": ["frequencycheck-il", "moc-2g3g-shutdown"], "notes": "900 MHz was freed by the 2G shutdown at the end of 2025. Refarming to LTE or NR is expected but per-operator deployment is not confirmed." }
+        ],
+        "notes": "Cellcom's GSM 1800 and UMTS 850/2100 carriers were withdrawn with the national 2G/3G shutdown on 31 December 2025."
+      },
+      "frequencies_5g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "n28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "shared_with": ["golan-telecom", "marathon-018-xphone"], "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "devtel-5g-award-2020", "specure-5g-auction", "spectrummonitoring-il"] },
+          { "band": "n78", "label_mhz": 3500, "range_mhz": [3500, 3800], "duplex": "TDD", "bandwidth_mhz": 100, "status": "live", "shared_with": ["golan-telecom", "marathon-018-xphone"], "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "devtel-5g-award-2020", "wikipedia-5g-nr-networks"] }
+        ],
+        "notes": "All three Israeli 5G bidding groups won identical allocations in August 2020: 2x10 MHz at 700 MHz, 2x20 MHz at 2600 MHz and 100 MHz in 3500-3800 MHz. The 700 MHz licence runs 15 years; 2600 MHz and 3.5 GHz run 10 years, renewable."
+      },
+      "subscribers_est": {
+        "value": 3300000,
+        "range": [3000000, 3600000],
+        "as_of": "2025-12-31",
+        "basis": "press_estimate",
+        "market_share_pct": null,
+        "confidence": "reported",
+        "sources": ["reuters-hot-mou-2025"],
+        "notes": "Reuters described Cellcom and Partner as each having more than 3 million subscribers in November 2025. Older figures separate Cellcom (about 2.83m) from Golan Telecom (about 0.90m) in late 2021; whether current group figures fold Golan in varies by source. Treat as a group total, not a Cellcom-brand total."
+      },
+      "status": "active",
+      "network": {
+        "owns_ran": true,
+        "holds_spectrum": true,
+        "ran_sharing_with": ["golan-telecom", "marathon-018-xphone"],
+        "spectrum_pool": "Cellcom Golan Marathon",
+        "notes": "A 2022 Ministry of Communications approval also permits passive infrastructure sharing (sites, masts, power) between Cellcom, Pelephone and PHI Networks. That is site sharing, not spectrum or RAN sharing, and does not change who transmits on which band."
+      },
+      "parent_group": null,
+      "launched": "1994",
+      "website": "https://www.cellcom.co.il",
+      "segment_focus": ["consumer", "business"],
+      "last_verified": "2026-08-04",
+      "sources": ["itu-e212b-2018", "itu-5g-israel-2020", "devtel-5g-award-2020"],
+
+      "mvnos": [
+        {
+          "id": "home-cellular",
+          "name": { "en": "Home Cellular", "he": "הום סלולר", "legal": "Home Cellular Ltd." },
+          "operator_type": "MVNO",
+          "description": "Retail MVNO holding its own PLMN code, so a full rather than light MVNO in the technical sense. Host attribution is the weakest point in this record: the clearest secondary source places it on Cellcom, but no primary confirmation was found.",
+          "carrier_id": { "mcc": "425", "mnc": "15", "plmn": "42515", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "itu-e212b-2014"] },
+          "host_mno": "cellcom",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["consumer"],
+          "disputed": [
+            {
+              "field": "host_mno",
+              "claims": [
+                { "value": "cellcom", "sources": ["simtoisrael-mvno-table"] },
+                { "value": "unknown", "sources": ["esimisrael-operators"] }
+              ],
+              "resolution": "Adopted Cellcom on the strength of the only source that states a host at all. Needs confirmation from an MoC wholesale-agreement filing."
+            }
+          ],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table"]
+        }
+      ]
+    },
+
+    {
+      "id": "golan-telecom",
+      "name": { "en": "Golan Telecom", "he": "גולן טלקום", "legal": "Golan Telecom Ltd." },
+      "operator_type": "MNO",
+      "description": "Launched 2012 as a low-cost disruptor and is widely credited with triggering the collapse in Israeli mobile tariffs. Signed a network partnership with Cellcom in April 2017 and was acquired by Cellcom in August 2020. Retains its own licence, brand, retail estate and PLMN code but no independent radio network.",
+      "carrier_id": { "mcc": "425", "mnc": "08", "plmn": "42508", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "routee-mccmnc"] },
+      "host_mno": "cellcom",
+      "frequencies_4g": { "inherits_from_host": true, "bands": [], "notes": "Golan's own spectrum sits inside the Cellcom Golan Marathon pool rather than being separately deployed, so the usable band set is Cellcom's." },
+      "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+      "subscribers_est": {
+        "value": 903000,
+        "as_of": "2021-12-01",
+        "basis": "third_party",
+        "confidence": "reported",
+        "sources": ["simtoisrael-mvno-table"],
+        "notes": "Last standalone figure located. Post-acquisition Cellcom reporting does not break Golan out, so this number is stale and should not be treated as current."
+      },
+      "status": "brand_only",
+      "network": { "owns_ran": false, "holds_spectrum": true, "ran_sharing_with": ["cellcom", "marathon-018-xphone"], "spectrum_pool": "Cellcom Golan Marathon" },
+      "parent_group": "Cellcom Israel Ltd.",
+      "launched": "2012",
+      "website": "https://www.golantelecom.co.il",
+      "segment_focus": ["consumer"],
+      "classification_note": "Kept at top level as an MNO rather than nested as an MVNO because it holds spectrum in its own right and participated in the 2020 5G auction as a named party. Functionally, since 2017 it behaves as a brand on Cellcom's network. Anyone counting 'how many networks are there in Israel' should not count Golan separately; anyone resolving PLMN 42508 must.",
+      "last_verified": "2026-08-04",
+      "sources": ["golan-about", "itu-5g-israel-2020", "devtel-5g-award-2020"],
+      "mvnos": []
+    },
+
+    {
+      "id": "marathon-018-xphone",
+      "name": {
+        "en": "Marathon 018 Xphone",
+        "he": "מרתון 018 אקספון",
+        "legal": "Marathon 018 Xphone Ltd.",
+        "former": ["Xfone 018", "We4G"]
+      },
+      "operator_type": "MNO",
+      "description": "Won spectrum as a new entrant and marketed 4G service under the We4G brand. Named as a party to the Cellcom Golan Marathon group in the August 2020 5G auction, and holds its own PLMN with an active VoWiFi (ePDG) endpoint, which is why it sits at MNO level here despite having no independent radio network. Sources routinely list it as an MVNO on Partner, which conflicts with its membership of the Cellcom spectrum group.",
+      "carrier_id": { "mcc": "425", "mnc": "09", "plmn": "42509", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "routee-mccmnc", "netify-il-gateways"] },
+      "host_mno": "cellcom",
+      "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+      "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+      "subscribers_est": null,
+      "status": "active",
+      "network": { "owns_ran": false, "holds_spectrum": true, "ran_sharing_with": ["cellcom", "golan-telecom"], "spectrum_pool": "Cellcom Golan Marathon" },
+      "launched": "2015",
+      "segment_focus": ["consumer"],
+      "classification_note": "The 425-09 PLMN and the named place in the Cellcom 5G bidding group are both documented; the Partner hosting claim is not. Recorded as spectrum-holding, Cellcom-hosted, with the conflict left visible below.",
+      "disputed": [
+        {
+          "field": "host_mno",
+          "claims": [
+            { "value": "cellcom", "sources": ["itu-5g-israel-2020"] },
+            { "value": "partner", "sources": ["simtoisrael-mvno-table"] }
+          ],
+          "resolution": "Adopted Cellcom because the ITU country profile names Marathon inside the Cellcom Golan Marathon bidding group. The Partner claim may reflect a historical or partial wholesale arrangement; unresolved."
+        }
+      ],
+      "last_verified": "2026-08-04",
+      "sources": ["itu-e212b-2018", "itu-5g-israel-2020", "netify-il-gateways"],
+      "mvnos": []
+    },
+
+    {
+      "id": "partner",
+      "name": {
+        "en": "Partner",
+        "he": "פרטנר",
+        "legal": "Partner Communications Co. Ltd.",
+        "former": ["Orange Israel"]
+      },
+      "operator_type": "MNO",
+      "description": "Second-largest Israeli mobile group, traded on the Tel Aviv Stock Exchange as PTNR. Traded as Orange until the brand licence ended. Since 2016 it has operated a joint radio access network with HOT Mobile under the PHI Networks joint venture, and the two bid together for 5G spectrum in 2020. Also owns the 012 Smile fixed and ISP business, whose 012 Mobile brand is nested below.",
+      "carrier_id": { "mcc": "425", "mnc": "01", "plmn": "42501", "tadig": null, "additional_plmn": ["42528"], "confidence": "confirmed", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"], "notes": "42528 (PHI Networks) is the Partner/HOT joint radio network identity, not a separate retail brand." },
+      "host_mno": null,
+      "frequencies_4g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "B1", "label_mhz": 2100, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-il"] },
+          { "band": "B3", "label_mhz": 1800, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-il"] },
+          { "band": "B7", "label_mhz": 2600, "duplex": "FDD", "bandwidth_mhz": 20, "status": "live", "shared_with": ["hot-mobile"], "confidence": "reported", "sources": ["itu-5g-israel-2020", "frequencycheck-il"] },
+          { "band": "B28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "shared_with": ["hot-mobile"], "confidence": "reported", "sources": ["itu-5g-israel-2020", "frequencycheck-il"] },
+          { "band": "B8", "label_mhz": 900, "duplex": "FDD", "status": "unknown", "confidence": "inferred", "sources": ["frequencycheck-il", "moc-2g3g-shutdown"], "notes": "Freed by the 2G shutdown; refarming not individually confirmed." }
+        ]
+      },
+      "frequencies_5g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "n28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "shared_with": ["hot-mobile"], "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "wikipedia-5g-nr-networks"] },
+          { "band": "n78", "label_mhz": 3500, "range_mhz": [3500, 3800], "duplex": "TDD", "bandwidth_mhz": 100, "status": "live", "shared_with": ["hot-mobile"], "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "devtel-5g-award-2020", "wikipedia-5g-nr-networks"] }
+        ],
+        "notes": "Partner and HOT Mobile hold the 2020 award jointly and paid jointly (about NIS 62.3m). Their 5G footprints are the same physical network."
+      },
+      "subscribers_est": {
+        "value": 3000000,
+        "range": [2700000, 3200000],
+        "as_of": "2025-12-31",
+        "basis": "press_estimate",
+        "confidence": "reported",
+        "sources": ["reuters-hot-mou-2025"],
+        "notes": "Reported as 'more than 3 million' alongside Cellcom in late 2025. A 2021 third-party figure gives 2.65m. Whether the 012 Mobile base is included is not stated by either source."
+      },
+      "status": "active",
+      "network": {
+        "owns_ran": true,
+        "holds_spectrum": true,
+        "ran_sharing_with": ["hot-mobile"],
+        "spectrum_pool": "Partner HOT",
+        "notes": "Radio network operated through the PHI Networks joint venture with HOT Mobile since 2016. If the Pelephone acquisition of HOT Mobile completes, the future of this joint venture is the single largest open question in the Israeli market."
+      },
+      "launched": "1999",
+      "website": "https://www.partner.co.il",
+      "segment_focus": ["consumer", "business"],
+      "last_verified": "2026-08-04",
+      "sources": ["itu-e212b-2018", "itu-5g-israel-2020", "devtel-5g-award-2020"],
+
+      "mvnos": [
+        {
+          "id": "012-mobile",
+          "name": { "en": "012 Mobile", "he": "012 מובייל", "legal": "012 Telecom Ltd." },
+          "operator_type": "MVNO",
+          "description": "Mobile brand of 012 Smile, the fixed-line and ISP business owned by Partner. In-group MVNO rather than an independent wholesale customer, which is why the host attribution here is the most secure of any Israeli MVNO.",
+          "carrier_id": { "mcc": "425", "mnc": "24", "plmn": "42524", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018"] },
+          "host_mno": "partner",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "parent_group": "Partner Communications Co. Ltd.",
+          "segment_focus": ["consumer", "business"],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table"]
+        },
+        {
+          "id": "019-mobile",
+          "name": { "en": "019 Mobile", "he": "019 מובייל", "legal": "Azi Communications Ltd.", "former": ["019 Telzar"] },
+          "operator_type": "MVNO",
+          "description": "Operating as a mobile provider since 2011, with a strong presence in the international-calling and low-cost segments. Holds its own PLMN and an active VoWiFi endpoint, so a full MVNO rather than a resale brand.",
+          "carrier_id": { "mcc": "425", "mnc": "19", "plmn": "42519", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "routee-mccmnc", "netify-il-gateways"] },
+          "host_mno": "partner",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["consumer", "international calling"],
+          "disputed": [
+            {
+              "field": "host_mno",
+              "claims": [
+                { "value": "partner", "sources": ["simtoisrael-mvno-table"] },
+                { "value": "partner + hot-mobile", "sources": ["droam-israel"] }
+              ],
+              "resolution": "Adopted Partner. The two claims are probably not in conflict: Partner and HOT Mobile share one radio network via PHI Networks, so 'on Hot Mobile and Partner infrastructure' describes the same physical coverage."
+            }
+          ],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table", "droam-israel"]
+        },
+        {
+          "id": "annatel",
+          "name": { "en": "Annatel", "legal": "LB Annatel Ltd." },
+          "operator_type": "MVNO",
+          "description": "Targets Israel's French-speaking market, including French-language support and France-facing calling bundles. Holds its own PLMN and an active VoWiFi endpoint.",
+          "carrier_id": { "mcc": "425", "mnc": "26", "plmn": "42526", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "mccmnc-lookup-il", "netify-il-gateways"] },
+          "host_mno": "partner",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["consumer", "francophone"],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table", "droam-israel"]
+        },
+        {
+          "id": "youphone",
+          "name": { "en": "YouPhone", "he": "יופון" },
+          "operator_type": "MVNO",
+          "description": "Consumer MVNO. No PLMN assignment was found in the ITU lists, which is consistent with a light MVNO operating entirely under the host's network identity.",
+          "carrier_id": null,
+          "host_mno": "partner",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["consumer"],
+          "last_verified": "2026-08-04",
+          "sources": ["simtoisrael-mvno-table"]
+        }
+      ]
+    },
+
+    {
+      "id": "pelephone",
+      "name": { "en": "Pelephone", "he": "פלאפון", "legal": "Pelephone Communications Ltd." },
+      "operator_type": "MNO",
+      "description": "Israel's first mobile operator, launched 1986, now a wholly owned subsidiary of Bezeq Israel Telecom. Owns and operates its own radio network and bid alone in the August 2020 5G auction. In November 2025 it signed a non-binding MoU to acquire HOT Mobile from Altice International; as of the last check no binding agreement had been executed.",
+      "carrier_id": { "mcc": "425", "mnc": "03", "plmn": "42503", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+      "host_mno": null,
+      "frequencies_4g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "B3", "label_mhz": 1800, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-pelephone"], "notes": "Recorded as deployed in 2024." },
+          { "band": "B5", "label_mhz": 850, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-pelephone"], "notes": "Pelephone's legacy 850 MHz holding, inherited from its CDMA/UMTS era; LTE since about 2009." },
+          { "band": "B7", "label_mhz": 2600, "duplex": "FDD", "bandwidth_mhz": 20, "status": "live", "confidence": "reported", "sources": ["frequencycheck-pelephone", "itu-5g-israel-2020"] },
+          { "band": "B28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "confidence": "reported", "sources": ["frequencycheck-pelephone", "itu-5g-israel-2020"] }
+        ],
+        "notes": "Pelephone is the operator most affected by the 2G/3G shutdown in band terms, because its 850 MHz UMTS carriers were a distinctive part of its coverage layer. B5 remains live for LTE."
+      },
+      "frequencies_5g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "n28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "wikipedia-5g-nr-networks"] },
+          { "band": "n78", "label_mhz": 3500, "range_mhz": [3500, 3800], "duplex": "TDD", "bandwidth_mhz": 100, "status": "live", "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "frequencycheck-pelephone", "wikipedia-5g-nr-networks"] }
+        ]
+      },
+      "subscribers_est": {
+        "value": 2660000,
+        "as_of": "2025-09-30",
+        "basis": "company_report",
+        "confidence": "confirmed",
+        "sources": ["globes-pelephone-q3-2025"],
+        "notes": "Q3 2025 results: 2.66 million subscribers, of which about 1.35 million on 5G packages; ARPU NIS 48. The most reliable single subscriber figure in this dataset because it comes from a listed parent's reporting."
+      },
+      "status": "active",
+      "network": {
+        "owns_ran": true,
+        "holds_spectrum": true,
+        "ran_sharing_with": [],
+        "spectrum_pool": "Pelephone",
+        "notes": "No RAN sharing. Participates in the 2022 MoC-approved passive infrastructure cooperation with Cellcom and PHI Networks, which covers sites and masts only."
+      },
+      "parent_group": "Bezeq Israel Telecom",
+      "launched": "1986",
+      "website": "https://www.pelephone.co.il",
+      "segment_focus": ["consumer", "business"],
+      "last_verified": "2026-08-04",
+      "sources": ["itu-e212b-2018", "itu-5g-israel-2020", "globes-pelephone-q3-2025", "reuters-hot-mou-2025", "reuters-hot-raised-bid-2026"],
+
+      "mvnos": [
+        {
+          "id": "rami-levy-communications",
+          "name": { "en": "Rami Levy Communications", "he": "רמי לוי תקשורת", "legal": "Rami Levi Hashikma Marketing Communications Ltd." },
+          "operator_type": "MVNO",
+          "description": "Mobile arm of the Rami Levy supermarket chain and the best-known Israeli MVNO, sold through the chain's stores. Aggressive low-cost positioning; frequently cited as a driver of Israeli price competition alongside Golan Telecom.",
+          "carrier_id": { "mcc": "425", "mnc": "16", "plmn": "42516", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "routee-mccmnc"] },
+          "host_mno": "pelephone",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "parent_group": "Rami Levy Hashikma Marketing",
+          "segment_focus": ["consumer"],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table", "droam-israel"]
+        },
+        {
+          "id": "cellact",
+          "name": { "en": "Cellact", "legal": "Cellact Communications Ltd." },
+          "operator_type": "MVNO",
+          "description": "MVNO with an M2M/IoT and enterprise connectivity orientation rather than a mass consumer one. Holds its own PLMN.",
+          "carrier_id": { "mcc": "425", "mnc": "18", "plmn": "42518", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+          "host_mno": "pelephone",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["business", "M2M", "IoT"],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table"]
+        },
+        {
+          "id": "free-telecom",
+          "name": { "en": "Free Telecom", "legal": "Free Telecom (MVNO)", "former": ["X2One"] },
+          "operator_type": "MVNO",
+          "description": "Consumer MVNO, marketed at various times under the X2One brand.",
+          "carrier_id": { "mcc": "425", "mnc": "12", "plmn": "42512", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "routee-mccmnc"] },
+          "host_mno": "pelephone",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["consumer"],
+          "classification_note": "Free Telecom and X2One are treated here as one operator under two brand names, following the sources that list them together. If they turn out to be distinct legal entities this record must be split.",
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table", "droam-israel"]
+        },
+        {
+          "id": "365-telecom",
+          "name": { "en": "365 Telecom", "he": "365 טלקום" },
+          "operator_type": "MVNO",
+          "description": "Consumer MVNO holding PLMN 425-11.",
+          "carrier_id": { "mcc": "425", "mnc": "11", "plmn": "42511", "tadig": null, "additional_plmn": [], "confidence": "confirmed", "sources": ["itu-e212b-2018", "itu-e212b-2014"] },
+          "host_mno": "pelephone",
+          "frequencies_4g": { "inherits_from_host": true, "bands": [] },
+          "frequencies_5g": { "inherits_from_host": true, "bands": [] },
+          "subscribers_est": null,
+          "status": "active",
+          "network": { "owns_ran": false, "holds_spectrum": false },
+          "segment_focus": ["consumer"],
+          "last_verified": "2026-08-04",
+          "sources": ["itu-e212b-2018", "simtoisrael-mvno-table"]
+        }
+      ]
+    },
+
+    {
+      "id": "hot-mobile",
+      "name": { "en": "HOT Mobile", "he": "הוט מובייל", "legal": "Mirs Ltd.", "former": ["MIRS"] },
+      "operator_type": "MNO",
+      "description": "Mobile arm of the HOT cable group, owned by Altice International. Entered the mass mobile market in 2010 on the former MIRS iDEN business and became a price disruptor. Since 2016 it has run a joint radio network with Partner through PHI Networks, and the two hold their 5G spectrum jointly. Subject of an announced acquisition by Pelephone: a non-binding MoU at NIS 2.1bn in November 2025, raised to NIS 2.3bn in January 2026 with no binding agreement executed at that point.",
+      "carrier_id": { "mcc": "425", "mnc": "07", "plmn": "42507", "tadig": null, "additional_plmn": ["42577", "42528"], "confidence": "confirmed", "sources": ["itu-e212b-2018", "mccmnc-lookup-il", "willyaranda-mccmnc-gist"], "notes": "42577 appears in older community lists as a HOT Mobile/MIRS identity and is not in the current ITU list; treat as legacy. 42528 (PHI Networks) is the Partner/HOT joint radio network." },
+      "host_mno": null,
+      "frequencies_4g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "B1", "label_mhz": 2100, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-il"] },
+          { "band": "B3", "label_mhz": 1800, "duplex": "FDD", "status": "live", "confidence": "reported", "sources": ["frequencycheck-il"] },
+          { "band": "B7", "label_mhz": 2600, "duplex": "FDD", "bandwidth_mhz": 20, "status": "live", "shared_with": ["partner"], "confidence": "reported", "sources": ["itu-5g-israel-2020", "frequencycheck-il"] },
+          { "band": "B28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "shared_with": ["partner"], "confidence": "reported", "sources": ["itu-5g-israel-2020", "frequencycheck-il"] }
+        ],
+        "notes": "Because the radio network is shared with Partner, HOT Mobile's usable 4G band set is in practice identical to Partner's. Recorded explicitly rather than by inheritance because HOT holds spectrum jointly rather than renting it."
+      },
+      "frequencies_5g": {
+        "inherits_from_host": false,
+        "bands": [
+          { "band": "n28", "label_mhz": 700, "duplex": "FDD", "bandwidth_mhz": 10, "status": "live", "shared_with": ["partner"], "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "wikipedia-5g-nr-networks"] },
+          { "band": "n78", "label_mhz": 3500, "range_mhz": [3500, 3800], "duplex": "TDD", "bandwidth_mhz": 100, "status": "live", "shared_with": ["partner"], "confidence": "confirmed", "sources": ["itu-5g-israel-2020", "devtel-5g-award-2020", "wikipedia-5g-nr-networks"] }
+        ]
+      },
+      "subscribers_est": {
+        "value": 1950000,
+        "range": [1900000, 2000000],
+        "as_of": "2025-11-17",
+        "basis": "press_estimate",
+        "market_share_pct": 15,
+        "confidence": "reported",
+        "sources": ["reuters-hot-mou-2025", "globes-hot-mou-2025"],
+        "notes": "Reuters: 'slightly less than 2 million' at the time of the MoU. Globes put HOT Mobile at about 15% of the Israeli mobile market. An Altice filing gave 1,356,000 cellular subscribers as at 30 September 2020, showing the growth trajectory."
+      },
+      "status": "merging",
+      "network": {
+        "owns_ran": true,
+        "holds_spectrum": true,
+        "ran_sharing_with": ["partner"],
+        "spectrum_pool": "Partner HOT",
+        "notes": "The shared network is operated as PHI Networks (PLMN 425-28). Reception quality on HOT Mobile improved materially after the 2016 sharing agreement, which is the usual explanation for its subscriber growth."
+      },
+      "parent_group": "Altice International",
+      "launched": "2010",
+      "website": "https://www.hotmobile.co.il",
+      "segment_focus": ["consumer", "business"],
+      "classification_note": "status is 'merging' on the strength of an announced but unsigned transaction. If the Pelephone purchase completes, HOT Mobile's spectrum, its PHI Networks joint venture with Partner, and its four MVNO-hosting relationships all become live questions. Re-verify before relying on this record.",
+      "last_verified": "2026-08-04",
+      "sources": ["itu-e212b-2018", "itu-5g-israel-2020", "reuters-hot-mou-2025", "reuters-hot-raised-bid-2026", "globes-hot-mou-2025"],
+      "mvnos": []
+    }
+  ],
+
+  "out_of_scope_plmn": [
+    { "plmn": "42505", "mnc": "05", "name": "Jawwal (PalTel)", "reason": "Palestinian operator sharing MCC 425. Not an Israeli licensee.", "sources": ["routee-mccmnc", "willyaranda-mccmnc-gist"] },
+    { "plmn": "42506", "mnc": "06", "name": "Wataniya Mobile / Ooredoo Palestine", "reason": "Palestinian operator sharing MCC 425. Appears in ITU lists under the Israeli country heading, which is a frequent source of confusion.", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+    { "plmn": "42504", "mnc": "04", "name": "Voye Global Connectivity Ltd. (formerly Globalsim Ltd)", "reason": "Connectivity/roaming provider rather than a retail Israeli mobile brand. Reassigned in the ITU list as of November 2025.", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+    { "plmn": "42510", "mnc": "10", "name": "Voicenter Ltd.", "reason": "Telephony/contact-centre provider; PLMN assigned November 2025, no retail mobile offering identified.", "sources": ["mccmnc-lookup-il"] },
+    { "plmn": "42513", "mnc": "13", "name": "Ituran Cellular Communications", "reason": "Vehicle telematics operator. Uses cellular connectivity for its own devices rather than selling mobile subscriptions.", "sources": ["itu-e212b-2018"] },
+    { "plmn": "42514", "mnc": "14", "name": "Alon Cellular Ltd.", "reason": "Assigned PLMN but no active retail mobile brand confirmed as of the last check. Host network unknown.", "sources": ["itu-e212b-2018", "willyaranda-mccmnc-gist"] },
+    { "plmn": "42517", "mnc": "17", "name": "Gale Phone (MVNO)", "reason": "Listed as an MVNO in ITU records but no active retail presence or host network confirmed.", "sources": ["itu-e212b-2018", "itu-e212b-2014"] },
+    { "plmn": "42520", "mnc": "20", "name": "Bezeq Ltd", "reason": "Group-level assignment to the fixed-line incumbent. Bezeq's retail mobile business is Pelephone (425-03).", "sources": ["itu-e212b-2018"] },
+    { "plmn": "42521", "mnc": "21", "name": "B.I.P Communications Ltd.", "reason": "Assigned PLMN with an active VoWiFi endpoint but no identified retail mobile brand.", "sources": ["itu-e212b-2018", "netify-il-gateways"] },
+    { "plmn": "42522", "mnc": "22", "name": "Maskyoo Telephonia Ltd.", "reason": "Business telephony provider; no retail mobile brand identified.", "sources": ["mccmnc-lookup-il"] },
+    { "plmn": "42523", "mnc": "23", "name": "Beezz Communication Solutions Ltd.", "reason": "Enterprise/IoT security and connectivity provider rather than a consumer mobile brand.", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+    { "plmn": "42525", "mnc": "25", "name": "IMOD", "reason": "Assigned to a government body rather than a commercial operator.", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+    { "plmn": "42528", "mnc": "28", "name": "PHI Networks", "reason": "The Partner / HOT Mobile joint radio access network. Infrastructure identity, not a retail brand; recorded as additional_plmn on both parents.", "sources": ["itu-e212b-2018", "mccmnc-lookup-il"] },
+    { "plmn": "42529", "mnc": "29", "name": "CG Networks", "reason": "Assigned PLMN, no retail mobile brand identified.", "sources": ["itu-e212b-2018"] }
+  ],
+
+  "sources": [
+    { "id": "itu-e212b-2018", "title": "ITU-T E.212B (2018): Mobile Network Codes (MNC) for the international identification plan", "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.212B-2018-PDF-E.pdf", "kind": "standards_body", "published": "2018-12-15", "accessed": "2026-08-04", "reliability": "primary", "notes": "The authoritative MNC assignment list. Note that it groups the Palestinian operators under the Israel heading because they share MCC 425." },
+    { "id": "itu-e212b-2014", "title": "ITU-T E.212B (2014): Mobile Network Codes (MNC) list", "url": "https://www.itu.int/dms_pub/itu-t/opb/sp/T-SP-E.212B-2014-PDF-E.pdf", "kind": "standards_body", "published": "2014-07-15", "accessed": "2026-08-04", "reliability": "primary", "notes": "Useful for spotting which assignments predate the 2015 spectrum tender." },
+    { "id": "mccmnc-lookup-il", "title": "Israel MCC MNC Codes (MCC 425)", "url": "https://mcc-mnc-lookup.com/country/il", "kind": "aggregator", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Tracks ITU Operational Bulletin releases; carries the November 2025 reassignments (425-04 Voye, 425-10 Voicenter) that predate the last E.212B PDF located." },
+    { "id": "mccmnc-org-42502", "title": "MCC 425 MNC 02 - Cellcom Israel Ltd.", "url": "https://mcc-mnc.org/networks/425_02", "kind": "aggregator", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Carries a TADIG code (ISRCL) and a network-type summary, but its band list still shows pre-shutdown GSM/UMTS as live." },
+    { "id": "routee-mccmnc", "title": "List of MCC/MNC codes (Routee documentation)", "url": "https://docs.routee.net/docs/list-of-mccmnc-codes", "kind": "aggregator", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Adds the MNO/MVNO labelling that the ITU list omits, and lists 425-09 as We4G." },
+    { "id": "willyaranda-mccmnc-gist", "title": "List of MCC-MNC, Countries, Prefixes and telco (GitHub gist)", "url": "https://gist.github.com/willyaranda/11376151", "kind": "community", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Old but the only located source for the legacy 425-77 HOT Mobile/MIRS identity." },
+    { "id": "itu-5g-israel-2020", "title": "ITU country profile: 5G in Israel", "url": "https://www.itu.int/en/ITU-D/Regional-Presence/Europe/Documents/Events/2020/5G_EUR_CIS/5G_Israel-final.pdf", "kind": "standards_body", "published": "2020-09-01", "accessed": "2026-08-04", "reliability": "primary", "notes": "Best single source for the August 2020 auction outcome: names the three winning groups (Pelephone; Cellcom Golan Marathon; Partner HOT) and states that all three secured identical allocations." },
+    { "id": "devtel-5g-award-2020", "title": "Israel shares out 5G spectrum", "url": "https://developingtelecoms.com/telecom-business/telecom-regulation/9888-israel-shares-out-5g-spectrum.html", "kind": "press", "published": "2020-08-01", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Corroborates the auction split and gives the licence fees per group." },
+    { "id": "specure-5g-auction", "title": "Israel launches 5G auction", "url": "https://specure.com/israel-launches-5g-auction", "kind": "press", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Gives the full lot structure offered: 2x30 MHz at 700, 2x60 MHz at 2600, 300 MHz TDD at 3500-3800." },
+    { "id": "wikipedia-5g-nr-networks", "title": "List of 5G NR networks", "url": "https://en.wikipedia.org/wiki/List_of_5G_NR_networks", "kind": "community", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Confirms per-operator 5G bandwidths and flags the Partner/HOT RAN sharing." },
+    { "id": "frequencycheck-il", "title": "Israel Wireless Frequency Bands and Carriers", "url": "https://www.frequencycheck.com/countries/israel", "kind": "aggregator", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Crowd-maintained. Useful for the national band inventory (LTE B1/B3/B5/B7/B28/B32, NR n28/n78) but per-operator attribution is uneven and it still lists retired GSM/UMTS bands." },
+    { "id": "frequencycheck-pelephone", "title": "Pelephone - Israel - Wireless Frequency Bands", "url": "https://www.frequencycheck.com/carriers/pelephone-israel", "kind": "aggregator", "published": "2024-08-04", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Per-band deployment dates for Pelephone, last updated August 2024." },
+    { "id": "spectrummonitoring-il", "title": "Global Mobile Frequencies Database - Israel", "url": "https://www.spectrummonitoring.com/frequencies.php/frequencies.php?market=ISR", "kind": "aggregator", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Paywalled beyond a summary. Its free band chart confirms the Israeli 700 MHz band 28 layout as 3x10 MHz FDD blocks (703-733 up / 758-788 down), which matches one 10 MHz block per spectrum group." },
+    { "id": "netify-il-gateways", "title": "Mobile Gateways - Israel - MCC 425", "url": "https://www.netify.ai/resources/mobile-gateways/country/il", "kind": "aggregator", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Lists live ePDG (VoWiFi) endpoints per PLMN. A live ePDG is good evidence that a PLMN is a real operating network rather than a dormant assignment: observed for 425-01, 02, 03, 07, 09, 19, 21 and 26." },
+    { "id": "simtoisrael-mvno-table", "title": "Best mobile operators in Israel (MVNO to parent network table)", "url": "https://www.simtoisrael.com/best-mobile-operators-in-israel", "kind": "community", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "The only located source that maps every named Israeli MVNO to a host network. It is a SIM retailer's blog, undated, and it contradicts other sources on several hosts. Every host_mno in this dataset that rests on it alone is marked reported or lower." },
+    { "id": "droam-israel", "title": "Israel - DROAM's Prepaid SIM Encyclopedia", "url": "https://wiki.droam.com/wiki/index.php/Israel", "kind": "community", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Consumer-oriented wiki. Says 019 Mobile has operated since 2011 using HOT Mobile and Partner infrastructure." },
+    { "id": "esimisrael-operators", "title": "Israel Mobile Operators: Which One is the Best", "url": "https://esimisrael.net/operators", "kind": "community", "accessed": "2026-08-04", "reliability": "tertiary", "notes": "Names MVNOs but gives no host mapping, and its per-operator subscriber figures are out of date." },
+    { "id": "golan-about", "title": "About Us - Golan Telecom", "url": "https://www.golantelecom.co.il/en/node/72", "kind": "company", "accessed": "2026-08-04", "reliability": "primary", "notes": "Golan's own statement of the April 2017 Cellcom network partnership and the August 2020 acquisition." },
+    { "id": "globes-pelephone-q3-2025", "title": "Pelephone Q3 2025 results", "url": "https://en.globes.co.il/en/article-pelephone-raises-offer-for-hot-mobile-1001526171", "kind": "press", "published": "2025-11-11", "accessed": "2026-08-04", "reliability": "secondary", "notes": "2.66m subscribers, about 1.35m on 5G packages, ARPU NIS 48." },
+    { "id": "reuters-hot-mou-2025", "title": "Israel's Bezeq unit in preliminary deal to buy rival HOT Mobile from Altice for $652 million", "url": "https://www.reuters.com/world/middle-east/israels-bezeq-unit-signs-mou-buy-rival-altice-652-million-2025-11-17", "kind": "press", "published": "2025-11-17", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Also the source for the statement that around 20 virtual operators ride on the Pelephone, Cellcom and Partner-HOT networks." },
+    { "id": "reuters-hot-raised-bid-2026", "title": "Israel's Bezeq raises bid for rival HOT Mobile from Altice to $727 million", "url": "https://www.reuters.com/world/middle-east/israels-bezeq-raises-bid-rival-hot-mobile-altice-727-million-2026-01-19", "kind": "press", "published": "2026-01-19", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Latest located status: offer raised to NIS 2.3bn, no binding agreement executed during the 60-day negotiating window." },
+    { "id": "globes-hot-mou-2025", "title": "Pelephone signs MOU for acquisition of Hot Mobile", "url": "https://en.globes.co.il/en/article-pelephone-signs-mou-for-acquisition-of-hot-mobile-1001526595", "kind": "press", "published": "2025-11-17", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Puts HOT Mobile at about 15% of the Israeli mobile market." },
+    { "id": "moc-2g3g-shutdown", "title": "Israel MoC: 2G and 3G decommissioning", "url": "https://gma.caict.ac.cn/en/update/9/1001", "kind": "regulator", "published": "2025-07-10", "accessed": "2026-08-04", "reliability": "secondary", "notes": "Restates the MoC announcement: 2G and 3G fully phased out by 31 December 2025; from 1 January 2026 only 4G VoLTE and 5G devices work. Imports of 2G/3G-only handsets were banned in 2022 and network activation restricted in 2023." }
+  ]
+}
